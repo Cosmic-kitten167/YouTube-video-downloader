@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My YouTube Downloader</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .url-input {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+        .url-input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.2s;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .feature {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .progress {
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 YouTube Batch Downloader</h1>
+        <p class="subtitle">30-40 Videos Ek Sath Download Karein - Short & Long Dono</p>
+        
+        <div class="features">
+            <div class="feature">✅ Multiple Videos</div>
+            <div class="feature">✅ HD Quality</div>
+            <div class="feature">✅ Fast Speed</div>
+            <div class="feature">✅ Free Forever</div>
+        </div>
+        
+        <textarea class="url-input" placeholder="YouTube URLs yahan paste karein (ek line mein ek URL)
+Example:
+https://www.youtube.com/watch?v=abc123
+https://www.youtube.com/watch?v=xyz789"></textarea>
+        
+        <button class="download-btn" onclick="startDownload()">Download All Videos</button>
+        
+        <div class="progress" id="progress">
+            <p>Downloading your videos... Please wait!</p>
+        </div>
+    </div>
+
+    <script>
+        function startDownload() {
+            const urls = document.querySelector('.url-input').value;
+            const progress = document.getElementById('progress');
+            
+            if (!urls.trim()) {
+                alert('Please enter YouTube URLs!');
+                return;
+            }
+            
+            progress.style.display = 'block';
+            
+            // Simulate processing
+            setTimeout(() => {
+                alert('Backend processing will be added soon! Currently frontend is ready.');
+                progress.style.display = 'none';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
